@@ -297,6 +297,12 @@
       "title": "Макаруни в асортименті",
       "description": "За наявності",
       "price": "65 грн / шт"
+    },
+    {
+      "image": "assets/images/bring-me-the-horizon-logo-png-6.jpg",
+      "title": "bring me the HORIZON",
+      "description": "https://github.com/letbounce/Edem.git",
+      "price": "999 грн / шт."
     }
   ]
 }
