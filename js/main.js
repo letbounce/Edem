@@ -1,5 +1,6 @@
 (() => {
-  const cards = Array.from(document.querySelectorAll(".product-card"));
+  const grid = document.querySelector(".catalog-grid");
+  let cards = [];
   const toggle = document.getElementById("festive-toggle");
   const decor = document.getElementById("festive-decor");
   const canvas = document.getElementById("snow-canvas");
@@ -14,7 +15,8 @@
   const nextButton = lightbox.querySelector(".lightbox__nav--next");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  if (!toggle || !decor || !canvas || !sparkLayer || !lightbox || cards.length === 0) {
+  if (!grid || !toggle || !decor || !canvas || !sparkLayer || !lightbox) {
+    console.error("The catalog or a required page control is missing.");
     return;
   }
 
@@ -222,109 +224,197 @@
     showCard(activeCardIndex + step);
   };
 
-  cards.forEach((card, index) => {
-    const { title } = getCardDetails(card);
-    card.tabIndex = 0;
-    card.setAttribute("role", "button");
-    card.setAttribute("aria-haspopup", "dialog");
-    card.setAttribute("aria-label", `Переглянути десерт: ${title.textContent.trim()}`);
-    card.style.setProperty("--reveal-delay", `${(index % 4) * 65}ms`);
+  const createProductCard = (product, index) => {
+    const card = document.createElement("article");
+    const image = document.createElement("img");
+    const content = document.createElement("div");
+    const title = document.createElement("h3");
+    const price = document.createElement("p");
 
-    let lastSparkAt = 0;
-    card.addEventListener("pointermove", (event) => {
-      if (event.pointerType !== "mouse" || Date.now() - lastSparkAt < 130) {
-        return;
-      }
-      lastSparkAt = Date.now();
-      sparkleAt(event.clientX, event.clientY);
-    });
-
-    card.addEventListener("click", (event) => {
-      const bounds = card.getBoundingClientRect();
-      const x = event.clientX || bounds.left + bounds.width / 2;
-      const y = event.clientY || bounds.top + bounds.height / 2;
-      sparkleAt(x, y, 7);
-      openLightbox(index, card);
-    });
-
-    card.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        openLightbox(index, card);
-      }
-    });
-  });
-
-  lightbox.addEventListener("click", (event) => {
-    if (event.target === lightbox || event.target.closest("[data-lightbox-close]")) {
-      closeLightbox();
+    card.className = "product-card";
+    image.alt = product.title;
+    image.loading = index < 4 ? "eager" : "lazy";
+    image.decoding = "async";
+    image.addEventListener("load", () => {
+      image.width = image.naturalWidth;
+      image.height = image.naturalHeight;
+    }, { once: true });
+    image.src = product.image;
+    if (index === 0) image.setAttribute("fetchpriority", "high");
+    content.className = "product-card__content";
+    title.textContent = product.title;
+    price.className = "product-card__price";
+    price.textContent = product.price;
+    content.append(title);
+    if (product.description) {
+      const description = document.createElement("p");
+      description.textContent = product.description;
+      content.append(description);
     }
-  });
-  previousButton.addEventListener("click", () => moveLightbox(-1));
-  nextButton.addEventListener("click", () => moveLightbox(1));
+    content.append(price);
+    card.append(image, content);
+    return card;
+  };
 
-  document.addEventListener("keydown", (event) => {
-    if (!lightboxIsOpen) {
+  const loadCatalog = async () => {
+    if (window.location.protocol === "file:") {
+      console.info("Using embedded catalog for file:// preview; CMS data loads over HTTP.");
       return;
     }
-    if (event.key === "Escape") {
-      closeLightbox();
-    } else if (event.key === "ArrowLeft") {
-      moveLightbox(-1);
-    } else if (event.key === "ArrowRight") {
-      moveLightbox(1);
-    } else if (event.key === "Tab") {
-      const controls = [closeButton, previousButton, nextButton];
-      const first = controls[0];
-      const last = controls[controls.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
+
+    const response = await fetch("content/catalog.json", { cache: "no-store" });
+    if (!response.ok) {
+      throw new Error(`Catalog request failed with status ${response.status}.`);
+    }
+    const catalog = await response.json();
+    if (!catalog || !Array.isArray(catalog.products)) {
+      throw new Error("Catalog data must contain a products list.");
+    }
+
+    const products = catalog.products.map((product, index) => {
+      const image = product?.image;
+      const title = product?.title;
+      const price = product?.price;
+      const description = product?.description;
+      const validImage = typeof image === "string"
+        && image.startsWith("assets/images/")
+        && !image.includes("\\")
+        && !image.split("/").includes("..");
+
+      if (!validImage || typeof title !== "string" || !title.trim()
+        || typeof price !== "string" || !price.trim()
+        || (description !== undefined && typeof description !== "string")) {
+        throw new Error(`Catalog item ${index + 1} has invalid fields.`);
       }
-    }
-  });
 
-  toggle.addEventListener("change", () => setAtmosphere(toggle.checked, true));
-  window.addEventListener("resize", () => {
-    resizeSnow();
-    makeDecorations();
-  }, { passive: true });
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      stopSnow();
-    } else {
-      startSnow();
-    }
-  });
-  reducedMotion.addEventListener?.("change", () => {
-    if (reducedMotion.matches) stopSnow();
-    else startSnow();
-  });
+      return { image, title: title.trim(), price, description: description?.trim() || "" };
+    });
 
-  if ("IntersectionObserver" in window && !reducedMotion.matches) {
-    const observer = new IntersectionObserver((entries, currentObserver) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.remove("is-pending");
-          entry.target.classList.add("is-visible");
-          currentObserver.unobserve(entry.target);
+    grid.replaceChildren(...products.map(createProductCard));
+  };
+
+  const initializeCards = () => {
+    cards = Array.from(grid.querySelectorAll(".product-card"));
+    if (cards.length === 0) {
+      console.error("The catalog has no product cards to display.");
+      return;
+    }
+
+    cards.forEach((card, index) => {
+      const { title } = getCardDetails(card);
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-haspopup", "dialog");
+      card.setAttribute("aria-label", `Переглянути десерт: ${title.textContent.trim()}`);
+      card.style.setProperty("--reveal-delay", `${(index % 4) * 65}ms`);
+
+      let lastSparkAt = 0;
+      card.addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse" || Date.now() - lastSparkAt < 130) {
+          return;
+        }
+        lastSparkAt = Date.now();
+        sparkleAt(event.clientX, event.clientY);
+      });
+
+      card.addEventListener("click", (event) => {
+        const bounds = card.getBoundingClientRect();
+        const x = event.clientX || bounds.left + bounds.width / 2;
+        const y = event.clientY || bounds.top + bounds.height / 2;
+        sparkleAt(x, y, 7);
+        openLightbox(index, card);
+      });
+
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openLightbox(index, card);
         }
       });
-    }, { rootMargin: "0px 0px 60px 0px", threshold: 0.06 });
-    cards.forEach((card) => {
-      card.classList.add("is-pending");
-      observer.observe(card);
     });
-  } else {
-    cards.forEach((card) => card.classList.add("is-visible"));
-  }
+
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox || event.target.closest("[data-lightbox-close]")) {
+        closeLightbox();
+      }
+    });
+    previousButton.addEventListener("click", () => moveLightbox(-1));
+    nextButton.addEventListener("click", () => moveLightbox(1));
+
+    document.addEventListener("keydown", (event) => {
+      if (!lightboxIsOpen) {
+        return;
+      }
+      if (event.key === "Escape") {
+        closeLightbox();
+      } else if (event.key === "ArrowLeft") {
+        moveLightbox(-1);
+      } else if (event.key === "ArrowRight") {
+        moveLightbox(1);
+      } else if (event.key === "Tab") {
+        const controls = [closeButton, previousButton, nextButton];
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    toggle.addEventListener("change", () => setAtmosphere(toggle.checked, true));
+    window.addEventListener("resize", () => {
+      resizeSnow();
+      makeDecorations();
+    }, { passive: true });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        stopSnow();
+      } else {
+        startSnow();
+      }
+    });
+    reducedMotion.addEventListener?.("change", () => {
+      if (reducedMotion.matches) stopSnow();
+      else startSnow();
+    });
+
+    if ("IntersectionObserver" in window && !reducedMotion.matches) {
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove("is-pending");
+            entry.target.classList.add("is-visible");
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: "0px 0px 60px 0px", threshold: 0.06 });
+      cards.forEach((card) => {
+        card.classList.add("is-pending");
+        observer.observe(card);
+      });
+    } else {
+      cards.forEach((card) => card.classList.add("is-visible"));
+    }
+  };
 
   toggle.checked = atmosphereEnabled;
   document.body.classList.toggle("festive-off", !atmosphereEnabled);
   resizeSnow();
-  makeDecorations();
   startSnow();
+
+  const initializeCatalog = async () => {
+    try {
+      await loadCatalog();
+    } catch (error) {
+      console.error("Could not load editable catalog data; keeping the embedded catalog.", error);
+    }
+    initializeCards();
+    makeDecorations();
+  };
+
+  initializeCatalog();
 })();

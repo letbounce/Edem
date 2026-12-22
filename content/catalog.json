@@ -1,0 +1,302 @@
+{
+  "products": [
+    {
+      "image": "assets/images/bananovyj-rulet.jpg",
+      "title": "Банановий рулет",
+      "description": "шоколадний бісквіт, вершковий ганаш на чорному шоколаді, карамелізований банан",
+      "price": "60 грн / шт"
+    },
+    {
+      "image": "assets/images/pechenyj-tyramisu.jpg",
+      "title": "Печений тирамісу",
+      "price": "950 грн"
+    },
+    {
+      "image": "assets/images/shkolen.jpg",
+      "title": "Штолен",
+      "description": "горішки, цитрус, сухофрукти",
+      "price": "450 грн"
+    },
+    {
+      "image": "assets/images/novorichnyj-chizkej.jpg",
+      "title": "Новорічний чізкейк",
+      "description": "фісташка-малина / манго-маракуя / вишня-ваніль",
+      "price": "90 грн / шт"
+    },
+    {
+      "image": "assets/images/tistechko-shu.jpg",
+      "title": "Тістечко «Шу»",
+      "description": "манго-маракуя-ваніль / ягідний / фундучне праліне-карамель / фісташка-малина",
+      "price": "75 грн / шт"
+    },
+    {
+      "image": "assets/images/madleny.jpg",
+      "title": "Мадлени",
+      "description": "цитрус",
+      "price": "40 грн / шт"
+    },
+    {
+      "image": "assets/images/tarty-mini.jpg",
+      "title": "Тарти міні",
+      "description": "горіхова / трюфельна з нотками апельсину / вишня-шоколад / фісташка-малина",
+      "price": "55 грн / шт"
+    },
+    {
+      "image": "assets/images/kartoplya-klasychna.jpg",
+      "title": "Картопля новорічна",
+      "description": "класична / з ірискою",
+      "price": "60 грн / шт"
+    },
+    {
+      "image": "assets/images/macarons.jpg",
+      "title": "Макаруни новорічні",
+      "price": "75 грн / шт"
+    },
+    {
+      "image": "assets/images/musovi-vinochky.jpg",
+      "title": "Мусові віночки",
+      "description": "полуниця-ваніль / вишня-шоколад",
+      "price": "90 грн / шт"
+    },
+    {
+      "image": "assets/images/musovi-donaty.jpg",
+      "title": "Мусові донати",
+      "description": "мус, орео / вишня шоколад, глазур",
+      "price": "95 грн / шт"
+    },
+    {
+      "image": "assets/images/malyna.jpg",
+      "title": "Малина",
+      "description": "малинове конфі",
+      "price": "95 грн / шт"
+    },
+    {
+      "image": "assets/images/mango.jpg",
+      "title": "Манго",
+      "description": "манго маракуя",
+      "price": "95 грн / шт"
+    },
+    {
+      "image": "assets/images/chornytsja.jpg",
+      "title": "Чорниця",
+      "description": "Центр з пюре чорниці, мус ванільний з цедрою лайма",
+      "price": "95 грн / шт"
+    },
+    {
+      "image": "assets/images/arahis.jpg",
+      "title": "Арахіс",
+      "description": "печиво савоярді, просочене кавою, солона карамель і арахіс",
+      "price": "95 грн / шт"
+    },
+    {
+      "image": "assets/images/kartoplya-z-horishkamy.jpg",
+      "title": "Картопля з горішками",
+      "description": "шоколадний бісквіт, молочна глазур з горіхами",
+      "price": "60 грн / шт"
+    },
+    {
+      "image": "assets/images/ekler-vanyl.jpg",
+      "title": "Еклер ваніль",
+      "description": "вершково-заварний крем, глазур",
+      "price": "45 грн / шт"
+    },
+    {
+      "image": "assets/images/ekler-fistashka.jpg",
+      "title": "Еклер фісташка",
+      "description": "фісташкова паста, глазур",
+      "price": "50 грн / шт"
+    },
+    {
+      "image": "assets/images/trjufel.jpg",
+      "title": "Трюфель",
+      "description": "тісто на жовтках, вишня, шоколадна помадка, вафельна крихта",
+      "price": "35 грн / шт"
+    },
+    {
+      "image": "assets/images/pana-kota.jpg",
+      "title": "Пана-кота",
+      "description": "вершки, молоко, цукор, ванільний цукор, желатин, ягідне кулі",
+      "price": "65 грн / шт"
+    },
+    {
+      "image": "assets/images/napoleon-klas-shok.jpg",
+      "title": "Наполеон клас/шок",
+      "description": "листкове тісто на маслі, вершково-заварний крем / какао",
+      "price": "70 грн / шт"
+    },
+    {
+      "image": "assets/images/tistechko-snykers.jpg",
+      "title": "Тістечко «Снікерс»",
+      "description": "шоколадний бісквіт, нуга з арахісовою пастою, карамель, шоколадна глазур",
+      "price": "65 грн / шт"
+    },
+    {
+      "image": "assets/images/shu-vishnja-shokolad.jpg",
+      "title": "Шу вишня-шоколад",
+      "description": "вершково-заварний крем, шоколадна глазур, кукурудзяний крохмаль, вишня, лимонний сік",
+      "price": "60 грн / шт"
+    },
+    {
+      "image": "assets/images/kartoplya-desert.jpg",
+      "title": "Картопля класична",
+      "description": "шоколадний бісквіт, згущене молоко, вершкове масло, сироп",
+      "price": "50 грн / шт"
+    },
+    {
+      "image": "assets/images/shu-mango-marakuja.jpg",
+      "title": "Шу манго-маракуя",
+      "description": "вершково-заварний крем, манго-маракуя",
+      "price": "60 грн / шт"
+    },
+    {
+      "image": "assets/images/tarta-mango-marakuja.jpg",
+      "title": "Тарта манго маракуя",
+      "description": "ванільний ганаш, конфі манго маракуя",
+      "price": "65 грн / шт"
+    },
+    {
+      "image": "assets/images/tarta-shokolad-vishnja.jpg",
+      "title": "Тарта шоколад вишня",
+      "description": "вишневе конфі, шоколадний ганаш",
+      "price": "65 грн / шт"
+    },
+    {
+      "image": "assets/images/tarta-polunytsja-lajm.jpg",
+      "title": "Тарта полуниця лайм",
+      "description": "м'ятний ганаш, конфі полуниця-лайм",
+      "price": "65 грн / шт"
+    },
+    {
+      "image": "assets/images/lymonna-tarta.jpg",
+      "title": "Лимонна тарта",
+      "description": "лимонний курд, запечена меренга зверху",
+      "price": "60 грн / шт"
+    },
+    {
+      "image": "assets/images/horikhova-tarta.jpg",
+      "title": "Горіхова тарта",
+      "description": "горіхи, карамель",
+      "price": "75 грн / шт"
+    },
+    {
+      "image": "assets/images/syrnyk-z-makom.jpg",
+      "title": "Сирник з маком",
+      "description": "кисломолочний сир, масло, сметана, глазур шоколадна, мак, родзинки, курага",
+      "price": "550 грн (10 шматочків)"
+    },
+    {
+      "image": "assets/images/kukis-horikh.jpg",
+      "title": "Кукіс горіх",
+      "description": "вершкове масло, звичайний цукор, молочний шоколад, волоський горіх",
+      "price": "55 грн / шт"
+    },
+    {
+      "image": "assets/images/vafelnyj-tort.jpg",
+      "title": "Вафельний торт",
+      "description": "вафлі, масло, згущене молоко, горіхи",
+      "price": "350 грн"
+    },
+    {
+      "image": "assets/images/kukis-nutella.jpg",
+      "title": "Кукіс Нутела",
+      "description": "вершкове масло, какао, крихта фундука, молочний шоколад",
+      "price": "55 грн / шт"
+    },
+    {
+      "image": "assets/images/syrnyk-klasychnyj.jpg",
+      "title": "Сирник класичний",
+      "description": "кисломолочний сир, сметана, масло, крохмаль, ванільний цукор, цедра, шоколадна глазур",
+      "price": "450 грн (8 шматочків)"
+    },
+    {
+      "image": "assets/images/pechenyj-chizkej-fistashka.jpg",
+      "title": "Печений чізкейк фісташка",
+      "description": "пісочна основа, крем-сир з пюре манго, вершковий крем з фісташковою пастою",
+      "price": "950 грн"
+    },
+    {
+      "image": "assets/images/merengovyj-rulet.jpg",
+      "title": "Меренговий рулет",
+      "description": "меренга, полунично-малинове конфі, крем чіз на вершках",
+      "price": "650 грн (8 шматочків)"
+    },
+    {
+      "image": "assets/images/chizkej-mango-marakuja.jpg",
+      "title": "Чізкейк манго маракуя",
+      "description": "пісочна основа, крем-сир, вершки, желатин, пюре манго-маракуя",
+      "price": "800 грн (12 шматочків)"
+    },
+    {
+      "image": "assets/images/chizkej-fistashka-malyna.jpg",
+      "title": "Чізкейк фісташка малина",
+      "description": "пісочна основа, крем-сир, вершки, фісташкова паста, желатин, малинове конфі",
+      "price": "800 грн (12 шматочків)"
+    },
+    {
+      "image": "assets/images/ptashyne-moloko.jpg",
+      "title": "Пташине молоко",
+      "description": "білки, цукор, згущене молоко, агар-агар, шоколадна глазур",
+      "price": "40 грн / шт"
+    },
+    {
+      "image": "assets/images/rohalyky-vishnja.jpg",
+      "title": "Рогалики вишня",
+      "description": "дріжджі, сметана, масло, вишня проварена з цукром, цукор",
+      "price": "30 грн / шт"
+    },
+    {
+      "image": "assets/images/brauny.jpg",
+      "title": "Брауні",
+      "description": "вершкове масло, какао, печиво орео, мигдальні пластівці, згущене молоко, начинка з крем-сиру",
+      "price": "50 грн / шт"
+    },
+    {
+      "image": "assets/images/sochnik.jpg",
+      "title": "Сочник",
+      "description": "пісочне тісто, кисломолочний сир",
+      "price": "45 грн / шт"
+    },
+    {
+      "image": "assets/images/horishok-z-nutelloju.jpg",
+      "title": "Горішок з Нутелою",
+      "description": "шоколадне пісочне тісто, Нутела, фундук",
+      "price": "20 грн / шт"
+    },
+    {
+      "image": "assets/images/horishok-zghushene-moloko.jpg",
+      "title": "Горішок згущене молоко",
+      "description": "пісочне тісто, варене згущене молоко, волоський горіх",
+      "price": "20 грн / шт"
+    },
+    {
+      "image": "assets/images/pechevo-biskotti.jpg",
+      "title": "Печиво «Біскотті»",
+      "description": "журавлина, родзинки, суміш горіхів",
+      "price": "20 грн / шт"
+    },
+    {
+      "image": "assets/images/murashnyk.jpg",
+      "title": "Мурашник",
+      "description": "пісочне тісто, варене згущене молоко, волоський горіх",
+      "price": "35 грн / шт"
+    },
+    {
+      "image": "assets/images/jabluko-v-kustynci.jpg",
+      "title": "Яблуко в хустинці",
+      "description": "пісочне тісто, яблуко, цукор",
+      "price": "40 грн / шт"
+    },
+    {
+      "image": "assets/images/trubochka-zghushene-moloko.jpg",
+      "title": "Трубочка згущене молоко",
+      "description": "вафлі, варене згущене молоко, масло",
+      "price": "45 грн / шт"
+    },
+    {
+      "image": "assets/images/macarons-po-naiavnosti.jpg",
+      "title": "Макаруни в асортименті",
+      "description": "За наявності",
+      "price": "65 грн / шт"
+    }
+  ]
+}

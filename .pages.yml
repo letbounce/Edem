@@ -1,0 +1,37 @@
+media:
+  input: assets/images
+  output: assets/images
+
+content:
+  - name: catalog
+    label: Каталог
+    type: file
+    path: content/catalog.json
+    format: json
+    fields:
+      - name: products
+        label: Позиції каталогу
+        description: Додавайте позиції, змінюйте їхні дані або порядок у списку.
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "{index}. {title}"
+        fields:
+          - name: image
+            label: Фото
+            type: image
+            required: true
+          - name: title
+            label: Назва десерту
+            type: string
+            required: true
+          - name: description
+            label: Опис (необов'язково)
+            type: text
+          - name: price
+            label: Ціна (як на сайті)
+            description: Вкажіть ціну повністю, наприклад «60 грн / шт».
+            type: string
+            required: true
