@@ -5,440 +5,504 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Співпраця Edem</title>
   <meta name="description" content="Каталог кондитерських виробів Edem для співпраці та замовлення.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Каталог Edem Cafe Boutique">
+  <meta property="og:description" content="Каталог кондитерських виробів Edem для співпраці та замовлення.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/letbounce/Edem/dev/assets/images/logo-edem.png">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
-  <!-- Header: logo and brand -->
+  <div class="festive-decor" id="festive-decor" aria-hidden="true"></div>
+  <canvas class="snow-canvas" id="snow-canvas" aria-hidden="true"></canvas>
+  <div class="spark-layer" id="spark-layer" aria-hidden="true"></div>
+
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="Edem — на початок сторінки">
-      <img src="assets/images/logo-edem.png" alt="Edem Cafe Boutique">
-    </a>
+    <div class="site-header__inner">
+      <a class="brand" href="#top" aria-label="Edem — на початок сторінки">
+        <img src="assets/images/logo-edem.png" alt="Edem Cafe Boutique" width="1280" height="800">
+      </a>
+      <label class="atmosphere-toggle" for="festive-toggle">
+        <input id="festive-toggle" type="checkbox" checked>
+        <span class="atmosphere-toggle__icon" aria-hidden="true">❄️</span>
+        <span class="atmosphere-toggle__label">Святкова атмосфера</span>
+        <span class="atmosphere-toggle__switch" aria-hidden="true"><span></span></span>
+      </label>
+    </div>
   </header>
 
   <main id="top">
-    <!-- Cooperation terms -->
     <section class="cooperation" aria-labelledby="cooperation-title">
-      <h1 id="cooperation-title">Співпраця Edem</h1>
-      <p class="minimum-order">Мінімальна сума для замовлення <strong>1200 грн</strong></p>
+      <div class="hero__content">
+        <h1 id="cooperation-title">Співпраця Edem</h1>
+        <p class="hero__subtitle">Каталог кондитерських виробів Edem для співпраці та замовлення.</p>
+        <p class="minimum-order">Мінімальна сума для замовлення <strong>1200 грн</strong></p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#catalog">Переглянути каталог</a>
+          <a class="button button--secondary" href="#contacts">Швидкий зв'язок</a>
+        </div>
+      </div>
     </section>
 
-    <!-- Catalog grid -->
-    <section class="catalog" aria-labelledby="catalog-title">
+    <section class="catalog" id="catalog" aria-labelledby="catalog-title">
       <h2 id="catalog-title">Каталог</h2>
       <div class="catalog-grid">
         <article class="product-card">
-          <img src="assets/images/bananovyj-rulet.jpg" alt="Банановий рулет" loading="lazy">
+          <img src="assets/images/bananovyj-rulet.jpg" alt="Банановий рулет" width="960" height="960" loading="eager" fetchpriority="high">
           <div class="product-card__content">
             <h3>Банановий рулет</h3>
-          <p>шоколадний бісквіт, вершковий ганаш на чорному шоколаді, карамелізований банан</p>
-            <p class="product-card__price">60 грн/шт</p>
+            <p>шоколадний бісквіт, вершковий ганаш на чорному шоколаді, карамелізований банан</p>
+            <p class="product-card__price">60 грн / шт</p>
           </div>
         </article>
         <article class="product-card">
-          <img src="assets/images/pechenyj-tyramisu.jpg" alt="Печений тирамісу" loading="lazy">
+          <img src="assets/images/pechenyj-tyramisu.jpg" alt="Печений тирамісу" width="590" height="590" loading="eager">
           <div class="product-card__content">
             <h3>Печений тирамісу</h3>
-            <p class="product-card__price">950 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/shkolen.jpg" alt="Штолен" loading="lazy">
-          <div class="product-card__content">
-            <h3>Штолен</h3>
-          <p>горішки, цитрус, сухофрукти</p>
-            <p class="product-card__price">450 грн</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/novorichnyj-chizkej.jpg" alt="Новорічний чізкейк" loading="lazy">
-          <div class="product-card__content">
-            <h3>Новорічний чізкейк</h3>
-          <p>фісташка - малина / манго-маракуя / вишня-ваніль</p>
-            <p class="product-card__price">90 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/tistechko-shu.jpg" alt="Тістечко "Шу"" loading="lazy">
-          <div class="product-card__content">
-            <h3>Тістечко "Шу"</h3>
-          <p>манго маракуя - ваніль / ягідний / фундучний праліне - карамель / фісташка - малина</p>
-            <p class="product-card__price">75 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/madleny.jpg" alt="Мадлени" loading="lazy">
-          <div class="product-card__content">
-            <h3>Мадлени</h3>
-          <p>цитрус</p>
-            <p class="product-card__price">40 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/tarty-mini.jpg" alt="Тарти міні" loading="lazy">
-          <div class="product-card__content">
-            <h3>Тарти міні</h3>
-          <p>горіхова / трюфельна з нотками апельсину / вишня - шоколад /фісташка - малина</p>
-            <p class="product-card__price">55 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/kartoplya-klasychna.jpg" alt="Картопля" loading="lazy">
-          <div class="product-card__content">
-            <h3>Картопля</h3>
-          <p>класична / з ірискою</p>
-            <p class="product-card__price">60 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/macarons.jpg" alt="Макаруни" loading="lazy">
-          <div class="product-card__content">
-            <h3>Макаруни</h3>
-            <p class="product-card__price">75 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/musovi-vinochky.jpg" alt="Мусові віночки" loading="lazy">
-          <div class="product-card__content">
-            <h3>Мусові віночки</h3>
-          <p>полуниця- ваніль / вишня -шоколад</p>
-            <p class="product-card__price">90 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/musovi-donaty.jpg" alt="Мусові донати" loading="lazy">
-          <div class="product-card__content">
-            <h3>Мусові донати</h3>
-          <p>мус, орео / вишня шоколад, глазур</p>
-            <p class="product-card__price">95 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/malyna.jpg" alt="Малина" loading="lazy">
-          <div class="product-card__content">
-            <h3>Малина</h3>
-          <p>малинове конфі</p>
-            <p class="product-card__price">95 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/mango.jpg" alt="Манго" loading="lazy">
-          <div class="product-card__content">
-            <h3>Манго</h3>
-          <p>манго маракуя</p>
-            <p class="product-card__price">95 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/chornytsja.jpg" alt="Чорниця" loading="lazy">
-          <div class="product-card__content">
-            <h3>Чорниця</h3>
-          <p>Центр з пюре чорниці, мус ванільний з цедрою лайма</p>
-            <p class="product-card__price">95 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/arahis.jpg" alt="Арахіс" loading="lazy">
-          <div class="product-card__content">
-            <h3>Арахіс</h3>
-          <p>печево савоярді просочене кавою, солона карамель і арахіс</p>
-            <p class="product-card__price">95 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/kartoplya-z-horishkamy.jpg" alt="Картопля з горішками" loading="lazy">
-          <div class="product-card__content">
-            <h3>Картопля з горішками</h3>
-          <p>шоколадний бісквіт, молочна глазур з горіхами</p>
-            <p class="product-card__price">60 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/ekler-vanyl.jpg" alt="Еклер ваніль" loading="lazy">
-          <div class="product-card__content">
-            <h3>Еклер ваніль</h3>
-          <p>вершково заварний крем, глазур</p>
-            <p class="product-card__price">45 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/ekler-fistashka.jpg" alt="Еклер фісташка" loading="lazy">
-          <div class="product-card__content">
-            <h3>Еклер фісташка</h3>
-          <p>фісташкова паста, глазур</p>
-            <p class="product-card__price">50 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/trjufel.jpg" alt="Трюфель" loading="lazy">
-          <div class="product-card__content">
-            <h3>Трюфель</h3>
-          <p>тісто на жовтках, вишня, шоколадна помадка, вафельна крихта</p>
-            <p class="product-card__price">35 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/pana-kota.jpg" alt="Пана-кота" loading="lazy">
-          <div class="product-card__content">
-            <h3>Пана-кота</h3>
-          <p>вершки, молоко, цукор, ванільний цукор, желатин, ягідне кулі</p>
-            <p class="product-card__price">65 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/napoleon-klas-shok.jpg" alt="Наполеон клас/шок" loading="lazy">
-          <div class="product-card__content">
-            <h3>Наполеон клас/шок</h3>
-          <p>листкове тісто на маслі, вершково заварний крем/какао</p>
-            <p class="product-card__price">70 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/tistechko-snykers.jpg" alt="Тістечко "Снікерс"" loading="lazy">
-          <div class="product-card__content">
-            <h3>Тістечко "Снікерс"</h3>
-          <p>шоколадний бісквіт, нуга з арахісовою пастою, карамель, шоколадна глазур</p>
-            <p class="product-card__price">65 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/shu-vishnja-shokolad.jpg" alt="Шу вишня-шоколад" loading="lazy">
-          <div class="product-card__content">
-            <h3>Шу вишня-шоколад</h3>
-          <p>вершково заварний крем, шоколадна глазур, кукурудзяний крохмаль, вишня, лимонний сік</p>
-            <p class="product-card__price">60 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/kartoplya-desert.jpg" alt="Картопля" loading="lazy">
-          <div class="product-card__content">
-            <h3>Картопля</h3>
-          <p>шоколадний бісквіт, згущене молоко, вершкове масло, сироп</p>
-            <p class="product-card__price">50 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/shu-mango-marakuja.jpg" alt="Шу манго-маракуя" loading="lazy">
-          <div class="product-card__content">
-            <h3>Шу манго-маракуя</h3>
-          <p>вершково заварний крем, манго-маракуя</p>
-            <p class="product-card__price">60 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/tarta-mango-marakuja.jpg" alt="Тарта манго маракуя" loading="lazy">
-          <div class="product-card__content">
-            <h3>Тарта манго маракуя</h3>
-          <p>ванільний ганаш, конфі манго маракуя</p>
-            <p class="product-card__price">65 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/tarta-shokolad-vishnja.jpg" alt="Тарта шоколад вишня" loading="lazy">
-          <div class="product-card__content">
-            <h3>Тарта шоколад вишня</h3>
-          <p>вишневе конфі, шоколадний ганаш</p>
-            <p class="product-card__price">65 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/tarta-polunytsja-lajm.jpg" alt="Тарта полуниця лайм" loading="lazy">
-          <div class="product-card__content">
-            <h3>Тарта полуниця лайм</h3>
-          <p>мятний ганаш, конфі полуниця лайм</p>
-            <p class="product-card__price">65 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/lymonna-tarta.jpg" alt="Лимонна тарта" loading="lazy">
-          <div class="product-card__content">
-            <h3>Лимонна тарта</h3>
-          <p>лимонний курд, запечена меренга зверху</p>
-            <p class="product-card__price">60 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/horikhova-tarta.jpg" alt="Горіхова тарта" loading="lazy">
-          <div class="product-card__content">
-            <h3>Горіхова тарта</h3>
-          <p>горіхи, карамель</p>
-            <p class="product-card__price">75 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/syrnyk-z-makom.jpg" alt="Сирник з маком" loading="lazy">
-          <div class="product-card__content">
-            <h3>Сирник з маком</h3>
-          <p>творог, масло, сметана, глазур шоколадна, мак, родзинки, курага</p>
-            <p class="product-card__price">550 грн (10 шматочків)</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/kukis-horikh.jpg" alt="Кукіс горіх" loading="lazy">
-          <div class="product-card__content">
-            <h3>Кукіс горіх</h3>
-          <p>вершкове масло, звичайний цукор, молочний шоколад, волоський горіх</p>
-            <p class="product-card__price">55 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/vafelnyj-tort.jpg" alt="Вафельний торт" loading="lazy">
-          <div class="product-card__content">
-            <h3>Вафельний торт</h3>
-          <p>вафлі, масло, згущене молоко, горіхи</p>
-            <p class="product-card__price">350 грн</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/kukis-nutella.jpg" alt="Кукіс нуттела" loading="lazy">
-          <div class="product-card__content">
-            <h3>Кукіс нуттела</h3>
-          <p>вершкове масло, какао, крихта фундука, молочний шоколад</p>
-            <p class="product-card__price">55 грн/шт</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/syrnyk-klasychnyj.jpg" alt="Сирник класичний" loading="lazy">
-          <div class="product-card__content">
-            <h3>Сирник класичний</h3>
-          <p>творог, сметана, масло, крохмаль, ванільний цукор, цедра, шоколадна глазур</p>
-            <p class="product-card__price">450 грн (8 шматочків)</p>
-          </div>
-        </article>
-        <article class="product-card">
-          <img src="assets/images/pechenyj-chizkej-fistashka.jpg" alt="Печений чізкейк фісташка" loading="lazy">
-          <div class="product-card__content">
-            <h3>Печений чізкейк фісташка</h3>
-          <p>пісочна основа, крем сир з пюре манго, вершковий крем з фісташковою пастою</p>
             <p class="product-card__price">950 грн</p>
           </div>
         </article>
         <article class="product-card">
-          <img src="assets/images/merengovyj-rulet.jpg" alt="Меренговий рулет" loading="lazy">
+          <img src="assets/images/shkolen.jpg" alt="Штолен" width="853" height="853" loading="eager">
+          <div class="product-card__content">
+            <h3>Штолен</h3>
+            <p>горішки, цитрус, сухофрукти</p>
+            <p class="product-card__price">450 грн</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/novorichnyj-chizkej.jpg" alt="Новорічний чізкейк" width="853" height="853" loading="eager">
+          <div class="product-card__content">
+            <h3>Новорічний чізкейк</h3>
+            <p>фісташка-малина / манго-маракуя / вишня-ваніль</p>
+            <p class="product-card__price">90 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/tistechko-shu.jpg" alt="Тістечко «Шу»" width="853" height="853" loading="lazy">
+          <div class="product-card__content">
+            <h3>Тістечко «Шу»</h3>
+            <p>манго-маракуя-ваніль / ягідний / фундучне праліне-карамель / фісташка-малина</p>
+            <p class="product-card__price">75 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/madleny.jpg" alt="Мадлени" width="853" height="853" loading="lazy">
+          <div class="product-card__content">
+            <h3>Мадлени</h3>
+            <p>цитрус</p>
+            <p class="product-card__price">40 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/tarty-mini.jpg" alt="Тарти міні" width="422" height="422" loading="lazy">
+          <div class="product-card__content">
+            <h3>Тарти міні</h3>
+            <p>горіхова / трюфельна з нотками апельсину / вишня-шоколад / фісташка-малина</p>
+            <p class="product-card__price">55 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/kartoplya-klasychna.jpg" alt="Картопля новорічна" width="406" height="406" loading="lazy">
+          <div class="product-card__content">
+            <h3>Картопля новорічна</h3>
+            <p>класична / з ірискою</p>
+            <p class="product-card__price">60 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/macarons.jpg" alt="Макаруни новорічні" width="412" height="412" loading="lazy">
+          <div class="product-card__content">
+            <h3>Макаруни новорічні</h3>
+            <p class="product-card__price">75 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/musovi-vinochky.jpg" alt="Мусові віночки" width="437" height="437" loading="lazy">
+          <div class="product-card__content">
+            <h3>Мусові віночки</h3>
+            <p>полуниця-ваніль / вишня-шоколад</p>
+            <p class="product-card__price">90 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/musovi-donaty.jpg" alt="Мусові донати" width="960" height="960" loading="lazy">
+          <div class="product-card__content">
+            <h3>Мусові донати</h3>
+            <p>мус, орео / вишня шоколад, глазур</p>
+            <p class="product-card__price">95 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/malyna.jpg" alt="Малина" width="1123" height="1123" loading="lazy">
+          <div class="product-card__content">
+            <h3>Малина</h3>
+            <p>малинове конфі</p>
+            <p class="product-card__price">95 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/mango.jpg" alt="Манго" width="1122" height="1122" loading="lazy">
+          <div class="product-card__content">
+            <h3>Манго</h3>
+            <p>манго маракуя</p>
+            <p class="product-card__price">95 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/chornytsja.jpg" alt="Чорниця" width="1254" height="1254" loading="lazy">
+          <div class="product-card__content">
+            <h3>Чорниця</h3>
+            <p>Центр з пюре чорниці, мус ванільний з цедрою лайма</p>
+            <p class="product-card__price">95 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/arahis.jpg" alt="Арахіс" width="1254" height="1254" loading="lazy">
+          <div class="product-card__content">
+            <h3>Арахіс</h3>
+            <p>печиво савоярді, просочене кавою, солона карамель і арахіс</p>
+            <p class="product-card__price">95 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/kartoplya-z-horishkamy.jpg" alt="Картопля з горішками" width="402" height="402" loading="lazy">
+          <div class="product-card__content">
+            <h3>Картопля з горішками</h3>
+            <p>шоколадний бісквіт, молочна глазур з горіхами</p>
+            <p class="product-card__price">60 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/ekler-vanyl.jpg" alt="Еклер ваніль" width="960" height="960" loading="lazy">
+          <div class="product-card__content">
+            <h3>Еклер ваніль</h3>
+            <p>вершково-заварний крем, глазур</p>
+            <p class="product-card__price">45 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/ekler-fistashka.jpg" alt="Еклер фісташка" width="960" height="960" loading="lazy">
+          <div class="product-card__content">
+            <h3>Еклер фісташка</h3>
+            <p>фісташкова паста, глазур</p>
+            <p class="product-card__price">50 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/trjufel.jpg" alt="Трюфель" width="960" height="960" loading="lazy">
+          <div class="product-card__content">
+            <h3>Трюфель</h3>
+            <p>тісто на жовтках, вишня, шоколадна помадка, вафельна крихта</p>
+            <p class="product-card__price">35 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/pana-kota.jpg" alt="Пана-кота" width="960" height="965" loading="lazy">
+          <div class="product-card__content">
+            <h3>Пана-кота</h3>
+            <p>вершки, молоко, цукор, ванільний цукор, желатин, ягідне кулі</p>
+            <p class="product-card__price">65 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/napoleon-klas-shok.jpg" alt="Наполеон клас/шок" width="960" height="960" loading="lazy">
+          <div class="product-card__content">
+            <h3>Наполеон клас/шок</h3>
+            <p>листкове тісто на маслі, вершково-заварний крем / какао</p>
+            <p class="product-card__price">70 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/tistechko-snykers.jpg" alt="Тістечко «Снікерс»" width="960" height="960" loading="lazy">
+          <div class="product-card__content">
+            <h3>Тістечко «Снікерс»</h3>
+            <p>шоколадний бісквіт, нуга з арахісовою пастою, карамель, шоколадна глазур</p>
+            <p class="product-card__price">65 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/shu-vishnja-shokolad.jpg" alt="Шу вишня-шоколад" width="1024" height="1024" loading="lazy">
+          <div class="product-card__content">
+            <h3>Шу вишня-шоколад</h3>
+            <p>вершково-заварний крем, шоколадна глазур, кукурудзяний крохмаль, вишня, лимонний сік</p>
+            <p class="product-card__price">60 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/kartoplya-desert.jpg" alt="Картопля класична" width="960" height="960" loading="lazy">
+          <div class="product-card__content">
+            <h3>Картопля класична</h3>
+            <p>шоколадний бісквіт, згущене молоко, вершкове масло, сироп</p>
+            <p class="product-card__price">50 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/shu-mango-marakuja.jpg" alt="Шу манго-маракуя" width="960" height="960" loading="lazy">
+          <div class="product-card__content">
+            <h3>Шу манго-маракуя</h3>
+            <p>вершково-заварний крем, манго-маракуя</p>
+            <p class="product-card__price">60 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/tarta-mango-marakuja.jpg" alt="Тарта манго маракуя" width="960" height="960" loading="lazy">
+          <div class="product-card__content">
+            <h3>Тарта манго маракуя</h3>
+            <p>ванільний ганаш, конфі манго маракуя</p>
+            <p class="product-card__price">65 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/tarta-shokolad-vishnja.jpg" alt="Тарта шоколад вишня" width="960" height="960" loading="lazy">
+          <div class="product-card__content">
+            <h3>Тарта шоколад вишня</h3>
+            <p>вишневе конфі, шоколадний ганаш</p>
+            <p class="product-card__price">65 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/tarta-polunytsja-lajm.jpg" alt="Тарта полуниця лайм" width="960" height="960" loading="lazy">
+          <div class="product-card__content">
+            <h3>Тарта полуниця лайм</h3>
+            <p>м'ятний ганаш, конфі полуниця-лайм</p>
+            <p class="product-card__price">65 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/lymonna-tarta.jpg" alt="Лимонна тарта" width="1254" height="1254" loading="lazy">
+          <div class="product-card__content">
+            <h3>Лимонна тарта</h3>
+            <p>лимонний курд, запечена меренга зверху</p>
+            <p class="product-card__price">60 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/horikhova-tarta.jpg" alt="Горіхова тарта" width="1024" height="1024" loading="lazy">
+          <div class="product-card__content">
+            <h3>Горіхова тарта</h3>
+            <p>горіхи, карамель</p>
+            <p class="product-card__price">75 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/syrnyk-z-makom.jpg" alt="Сирник з маком" width="1254" height="1254" loading="lazy">
+          <div class="product-card__content">
+            <h3>Сирник з маком</h3>
+            <p>кисломолочний сир, масло, сметана, глазур шоколадна, мак, родзинки, курага</p>
+            <p class="product-card__price">550 грн (10 шматочків)</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/kukis-horikh.jpg" alt="Кукіс горіх" width="960" height="960" loading="lazy">
+          <div class="product-card__content">
+            <h3>Кукіс горіх</h3>
+            <p>вершкове масло, звичайний цукор, молочний шоколад, волоський горіх</p>
+            <p class="product-card__price">55 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/vafelnyj-tort.jpg" alt="Вафельний торт" width="1024" height="1024" loading="lazy">
+          <div class="product-card__content">
+            <h3>Вафельний торт</h3>
+            <p>вафлі, масло, згущене молоко, горіхи</p>
+            <p class="product-card__price">350 грн</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/kukis-nutella.jpg" alt="Кукіс Нутела" width="960" height="960" loading="lazy">
+          <div class="product-card__content">
+            <h3>Кукіс Нутела</h3>
+            <p>вершкове масло, какао, крихта фундука, молочний шоколад</p>
+            <p class="product-card__price">55 грн / шт</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/syrnyk-klasychnyj.jpg" alt="Сирник класичний" width="960" height="960" loading="lazy">
+          <div class="product-card__content">
+            <h3>Сирник класичний</h3>
+            <p>кисломолочний сир, сметана, масло, крохмаль, ванільний цукор, цедра, шоколадна глазур</p>
+            <p class="product-card__price">450 грн (8 шматочків)</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/pechenyj-chizkej-fistashka.jpg" alt="Печений чізкейк фісташка" width="960" height="960" loading="lazy">
+          <div class="product-card__content">
+            <h3>Печений чізкейк фісташка</h3>
+            <p>пісочна основа, крем-сир з пюре манго, вершковий крем з фісташковою пастою</p>
+            <p class="product-card__price">950 грн</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="assets/images/merengovyj-rulet.jpg" alt="Меренговий рулет" width="653" height="653" loading="lazy">
           <div class="product-card__content">
             <h3>Меренговий рулет</h3>
-          <p>меренга, полунично-малинове конфі, крем чіз на вершках</p>
+            <p>меренга, полунично-малинове конфі, крем чіз на вершках</p>
             <p class="product-card__price">650 грн (8 шматочків)</p>
           </div>
         </article>
         <article class="product-card">
-          <img src="assets/images/chizkej-mango-marakuja.jpg" alt="Чізкейк манго маракуя" loading="lazy">
+          <img src="assets/images/chizkej-mango-marakuja.jpg" alt="Чізкейк манго маракуя" width="960" height="960" loading="lazy">
           <div class="product-card__content">
             <h3>Чізкейк манго маракуя</h3>
-          <p>пісочна основа, крем сир, вершки, желатин, пюре манго маракуя</p>
+            <p>пісочна основа, крем-сир, вершки, желатин, пюре манго-маракуя</p>
             <p class="product-card__price">800 грн (12 шматочків)</p>
           </div>
         </article>
         <article class="product-card">
-          <img src="assets/images/chizkej-fistashka-malyna.jpg" alt="Чізкейк фісташка малина" loading="lazy">
+          <img src="assets/images/chizkej-fistashka-malyna.jpg" alt="Чізкейк фісташка малина" width="744" height="744" loading="lazy">
           <div class="product-card__content">
             <h3>Чізкейк фісташка малина</h3>
-          <p>пісочна основа, крем сир, вершки, фісташкова паста, желатин, малинове конфі</p>
+            <p>пісочна основа, крем-сир, вершки, фісташкова паста, желатин, малинове конфі</p>
             <p class="product-card__price">800 грн (12 шматочків)</p>
           </div>
         </article>
         <article class="product-card">
-          <img src="assets/images/ptashyne-moloko.jpg" alt="Пташине молоко" loading="lazy">
+          <img src="assets/images/ptashyne-moloko.jpg" alt="Пташине молоко" width="716" height="716" loading="lazy">
           <div class="product-card__content">
             <h3>Пташине молоко</h3>
-          <p>білки, цукор, згущене молоко, агар агар, шоколадна глазур</p>
-            <p class="product-card__price">40 грн/шт</p>
+            <p>білки, цукор, згущене молоко, агар-агар, шоколадна глазур</p>
+            <p class="product-card__price">40 грн / шт</p>
           </div>
         </article>
         <article class="product-card">
-          <img src="assets/images/rohalyky-vishnja.jpg" alt="Рогалики вишня" loading="lazy">
+          <img src="assets/images/rohalyky-vishnja.jpg" alt="Рогалики вишня" width="960" height="960" loading="lazy">
           <div class="product-card__content">
             <h3>Рогалики вишня</h3>
-          <p>дріжді, сметана, масло, вишня проварена з цукром, цукор</p>
-            <p class="product-card__price">30 грн/шт</p>
+            <p>дріжджі, сметана, масло, вишня проварена з цукром, цукор</p>
+            <p class="product-card__price">30 грн / шт</p>
           </div>
         </article>
         <article class="product-card">
-          <img src="assets/images/brauny.jpg" alt="Брауні" loading="lazy">
+          <img src="assets/images/brauny.jpg" alt="Брауні" width="960" height="960" loading="lazy">
           <div class="product-card__content">
             <h3>Брауні</h3>
-          <p>вершкове масло, какао, печево орео, мигдальні пластівці, згущене молоко, начинка з керем сиру</p>
-            <p class="product-card__price">50 грн/шт</p>
+            <p>вершкове масло, какао, печиво орео, мигдальні пластівці, згущене молоко, начинка з крем-сиру</p>
+            <p class="product-card__price">50 грн / шт</p>
           </div>
         </article>
         <article class="product-card">
-          <img src="assets/images/sochnik.jpg" alt="Сочник" loading="lazy">
+          <img src="assets/images/sochnik.jpg" alt="Сочник" width="762" height="762" loading="lazy">
           <div class="product-card__content">
             <h3>Сочник</h3>
-          <p>пісочне тісто, творог</p>
-            <p class="product-card__price">45 грн/шт</p>
+            <p>пісочне тісто, кисломолочний сир</p>
+            <p class="product-card__price">45 грн / шт</p>
           </div>
         </article>
         <article class="product-card">
-          <img src="assets/images/horishok-z-nutelloju.jpg" alt="Горішок з нуттелою" loading="lazy">
+          <img src="assets/images/horishok-z-nutelloju.jpg" alt="Горішок з Нутелою" width="960" height="960" loading="lazy">
           <div class="product-card__content">
-            <h3>Горішок з нуттелою</h3>
-          <p>шоколадне пісочне тісто, нуттела, фундук</p>
-            <p class="product-card__price">20 грн/шт</p>
+            <h3>Горішок з Нутелою</h3>
+            <p>шоколадне пісочне тісто, Нутела, фундук</p>
+            <p class="product-card__price">20 грн / шт</p>
           </div>
         </article>
         <article class="product-card">
-          <img src="assets/images/horishok-zghushene-moloko.jpg" alt="Горішок згущене молоко" loading="lazy">
+          <img src="assets/images/horishok-zghushene-moloko.jpg" alt="Горішок згущене молоко" width="960" height="960" loading="lazy">
           <div class="product-card__content">
             <h3>Горішок згущене молоко</h3>
-          <p>пісочне тісто, варена згущенка, грецький горіх</p>
-            <p class="product-card__price">20 грн/шт</p>
+            <p>пісочне тісто, варене згущене молоко, волоський горіх</p>
+            <p class="product-card__price">20 грн / шт</p>
           </div>
         </article>
         <article class="product-card">
-          <img src="assets/images/pechevo-biskotti.jpg" alt="Печево "Біскотті"" loading="lazy">
+          <img src="assets/images/pechevo-biskotti.jpg" alt="Печиво «Біскотті»" width="720" height="720" loading="lazy">
           <div class="product-card__content">
-            <h3>Печево "Біскотті"</h3>
-          <p>журавлина, родзинки, суміш горіхів</p>
-            <p class="product-card__price">20 грн/шт</p>
+            <h3>Печиво «Біскотті»</h3>
+            <p>журавлина, родзинки, суміш горіхів</p>
+            <p class="product-card__price">20 грн / шт</p>
           </div>
         </article>
         <article class="product-card">
-          <img src="assets/images/murashnyk.jpg" alt="Мурашник" loading="lazy">
+          <img src="assets/images/murashnyk.jpg" alt="Мурашник" width="960" height="960" loading="lazy">
           <div class="product-card__content">
             <h3>Мурашник</h3>
-          <p>пісочне тісто, варене згущене молоко, грецький горіх</p>
-            <p class="product-card__price">35 грн/шт</p>
+            <p>пісочне тісто, варене згущене молоко, волоський горіх</p>
+            <p class="product-card__price">35 грн / шт</p>
           </div>
         </article>
         <article class="product-card">
-          <img src="assets/images/jabluko-v-kustynci.jpg" alt="Яблуко в хустинці" loading="lazy">
+          <img src="assets/images/jabluko-v-kustynci.jpg" alt="Яблуко в хустинці" width="711" height="711" loading="lazy">
           <div class="product-card__content">
             <h3>Яблуко в хустинці</h3>
-          <p>пісочне тісто, яблуко, цукор</p>
-            <p class="product-card__price">40 грн/шт</p>
+            <p>пісочне тісто, яблуко, цукор</p>
+            <p class="product-card__price">40 грн / шт</p>
           </div>
         </article>
         <article class="product-card">
-          <img src="assets/images/trubochka-zghushene-moloko.jpg" alt="Трубочка згущене молоко" loading="lazy">
+          <img src="assets/images/trubochka-zghushene-moloko.jpg" alt="Трубочка згущене молоко" width="720" height="720" loading="lazy">
           <div class="product-card__content">
             <h3>Трубочка згущене молоко</h3>
-          <p>вафлі, варене згущене молоко, масло</p>
-            <p class="product-card__price">45 грн/шт</p>
+            <p>вафлі, варене згущене молоко, масло</p>
+            <p class="product-card__price">45 грн / шт</p>
           </div>
         </article>
         <article class="product-card">
-          <img src="assets/images/macarons-po-naiavnosti.jpg" alt="Макаруни" loading="lazy">
+          <img src="assets/images/macarons-po-naiavnosti.jpg" alt="Макаруни в асортименті" width="960" height="539" loading="lazy">
           <div class="product-card__content">
-            <h3>Макаруни</h3>
-          <p>По наявності</p>
-            <p class="product-card__price">65 грн/шт</p>
+            <h3>Макаруни в асортименті</h3>
+            <p>За наявності</p>
+            <p class="product-card__price">65 грн / шт</p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Contacts -->
-    <section class="contacts" aria-labelledby="contacts-title">
-      <h2 id="contacts-title">Контакти</h2>
-      <address>
-        <p>вул. Озерна 20/4б (ЖК Edem)</p>
-        <p><a href="tel:+380932941803">+380 (93) 294 18 03</a></p>
-      </address>
+    <section class="contacts" id="contacts" aria-labelledby="contacts-title">
+      <div class="contacts__card">
+        <p class="section-kicker">Edem Cafe Boutique</p>
+        <h2 id="contacts-title">Контакти</h2>
+        <address>
+          <a class="contact-link" href="https://www.google.com/maps/search/?api=1&amp;query=вул.+Озерна+20/4б+ЖК+Edem" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>вул. Озерна 20/4б (ЖК Edem)</span>
+          </a>
+          <a class="contact-link" href="tel:+380932941803">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 3a14 14 0 0 1-7-7l3-2-3-6Z"/></svg>
+            <span>+380 (93) 294 18 03</span>
+          </a>
+        </address>
+        <div class="messenger-links" role="group" aria-label="Месенджери">
+          <a class="messenger-link" href="https://t.me/+380932941803" target="_blank" rel="noopener" aria-label="Написати в Telegram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-3.2 18-6.1-5.2-3.2 3.1.5-5.4L19 5.2 7.1 12.5 2 10.8 21 3Z"/></svg>
+            <span>Telegram</span>
+          </a>
+          <a class="messenger-link" href="viber://chat?number=%2B380932941803" aria-label="Написати у Viber">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5A3.5 3.5 0 0 1 8.5 0h7A3.5 3.5 0 0 1 19 3.5v13a3.5 3.5 0 0 1-3.5 3.5h-2L9 23v-3H8.5A3.5 3.5 0 0 1 5 16.5v-13Z" transform="translate(0 1)"/><path d="M9 7c.5 3 2 4.5 5 5m-4.5-7c.7 2.2 2 3.5 4.3 4.2" transform="translate(0 1)"/></svg>
+            <span>Viber</span>
+          </a>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <p>© Edem Cafe Boutique</p>
   </footer>
+
+  <a class="floating-contact" href="tel:+380932941803" aria-label="Зателефонувати Edem">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 3a14 14 0 0 1-7-7l3-2-3-6Z"/></svg>
+  </a>
+
+  <div class="lightbox" id="product-lightbox" aria-hidden="true" hidden>
+    <div class="lightbox__backdrop" data-lightbox-close></div>
+    <section class="lightbox__dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" tabindex="-1">
+      <button class="lightbox__close" type="button" aria-label="Закрити" data-lightbox-close>×</button>
+      <button class="lightbox__nav lightbox__nav--previous" type="button" aria-label="Попередній десерт">‹</button>
+      <figure class="lightbox__figure">
+        <img class="lightbox__image" id="lightbox-image" src="" alt="">
+      </figure>
+      <div class="lightbox__details">
+        <h2 id="lightbox-title"></h2>
+        <p class="lightbox__description" id="lightbox-description" hidden></p>
+        <p class="lightbox__price" id="lightbox-price"></p>
+      </div>
+      <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Наступний десерт">›</button>
+    </section>
+  </div>
 </body>
 </html>
