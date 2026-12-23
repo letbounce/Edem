@@ -431,7 +431,6 @@ main,
   place-items: center;
   translate: -50% -50%;
   opacity: 1;
-  will-change: transform;
 }
 
 .bg-ornament-svg {

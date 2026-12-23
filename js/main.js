@@ -68,6 +68,40 @@
     { color: "#7E9E89", paths: '<path d="M12 3c-2 3-6 5-6 10a6 6 0 0 0 12 0c0-5-4-7-6-10Z"/><path d="M9 13c1 1 2 1 3 0s2-1 3 0m-6 3c1 1 2 1 3 0s2-1 3 0"/>' },
     { color: "#C59F59", paths: '<path d="M4 20 18 6m-2-2 4 4M2 22l4-1-3-3-1 4Z"/><path d="m7 17 2 2m2-6 2 2m2-6 2 2"/>' },
     { color: "#7E9E89", paths: '<path d="M12 3 9 7l3 3-4 3 4 3-3 4m3-17 3 4-3 3 4 3-4 3 3 4"/><path d="M6 21h12"/>' },
+    { color: "#C59F59", paths: '<path d="M8 21V8a4 4 0 1 1 8 0v2a4 4 0 1 0 8 0V8"/><path d="M8 16h8m0-5h7M8 11h5"/>' },
+    { color: "#7E9E89", paths: '<path d="m12 2 2.4 6.1 6.6.5-5 4.3 1.6 6.4-5.6-3.4-5.6 3.4 1.6-6.4-5-4.3 6.6-.5L12 2Z"/><path d="m9 12 2 2 4-4"/>' },
+    { color: "#C59F59", paths: '<circle cx="12" cy="5" r="3"/><path d="m9 8-3 3 2 3-2 3 6 5 6-5-2-3 2-3-3-3m-3 5v8m-4-7h.1m8 0h.1m-4 4h.1"/>' },
+    { color: "#7E9E89", paths: '<path d="M5 11h14l-2 10H7L5 11Z"/><path d="M6 11c0-3 3-4 6-4s6 1 6 4m-9-5c0-2 2-3 3-4m2 4c0-2 2-3 3-4"/><path d="M9 15h.1m3 2h.1m3-2h.1"/>' },
+    { color: "#C59F59", paths: '<path d="M4 10c0-2 3-3 8-3s8 1 8 3v4c0 2-3 3-8 3s-8-1-8-3v-4Z"/><path d="M4 10c0 2 3 3 8 3s8-1 8-3m-16 4c0 2 3 3 8 3s8-1 8-3"/>' },
+    { color: "#7E9E89", paths: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="m8 6 1 2m6-2-1 2m-8 4h2m10 0h-2m-7 6 1-2m6 2-1-2"/>' },
+    { color: "#C59F59", paths: '<path d="m3 14 9-9 9 9-9 6-9-6Z"/><path d="M3 14h18m-9-9v15m-4-3 4 3 4-3"/><path d="M8 8V4m0 0-2 2m2-2 2 2"/>' },
+    { color: "#7E9E89", paths: '<path d="M4 9h16v12H4z"/><path d="M3 9 12 3l9 6m-9-6v18m-8-9h16"/><path d="M8 5 6 7m10-2 2 2"/>' },
+    { color: "#C59F59", paths: '<path d="M12 3c-3 3-6 6-6 11a6 6 0 0 0 12 0c0-5-3-8-6-11Z"/><path d="M9 14c2-2 4-2 6 0m-6 3c2-2 4-2 6 0"/>' },
+    { color: "#7E9E89", paths: '<path d="M12 3c-5 0-8 4-8 9s3 9 8 9 8-4 8-9-3-9-8-9Z"/><path d="M12 3c-2 4-2 14 0 18M6 8c4 2 8 2 12 0M6 16c4-2 8-2 12 0"/>' },
+    { color: "#C59F59", paths: '<path d="M5 11h14v10H5z"/><path d="M4 11c0-3 3-5 8-5s8 2 8 5m-8-5c0-2 2-3 4-3"/><path d="M9 15h.1m3 2h.1m3-2h.1"/>' },
+    { color: "#7E9E89", paths: '<path d="M12 2v3m-3-3h6m-3 3 5 4v7a5 5 0 0 1-10 0V9l5-4Z"/><path d="M7 12c3 2 7 2 10 0m-5 5v4"/>' },
+    { color: "#C59F59", paths: '<circle cx="12" cy="12" r="9"/><path d="M12 3v2m-6 0 2 2m8-2-2 2M4 12h2m12 0h2M6 18l2-2m8 2-2-2"/><path d="m9 13 2 2 4-5"/>' },
+    { color: "#7E9E89", paths: '<path d="M12 3a9 9 0 0 0-9 9v8h18v-8a9 9 0 0 0-9-9Z"/><path d="M8 20v-6a4 4 0 0 1 8 0v6m-10-9c2-1 4-1 6 0m2-5 2-2m-9 3L5 5"/><circle cx="12" cy="11" r="1"/>' },
+    { color: "#C59F59", paths: '<path d="M8 4 4 8l4 4-4 4 4 4m8-16 4 4-4 4 4 4-4 4"/><path d="M8 4h8m-8 16h8M8 12h8"/>' },
+    { color: "#7E9E89", paths: '<path d="M5 14c0-5 3-9 7-9s7 4 7 9v5H5v-5Z"/><path d="M8 14c1-2 2-2 4 0s3 2 4 0m-8 5v2m8-2v2"/><circle cx="9" cy="10" r=".7"/><circle cx="15" cy="10" r=".7"/>' },
+    { color: "#C59F59", paths: '<path d="M5 20 19 6M3 22l5-2-3-3-2 5Zm12-17 4 4m-2-6 4 4"/><path d="M8 15 10 17m2-6 2 2m2-6 2 2"/><path d="m4 8 2-2 2 2-2 2-2-2Z"/>' },
+    { color: "#7E9E89", paths: '<path d="M4 17c0-2 2-4 4-4s4 2 4 4-2 4-4 4-4-2-4-4Zm8-9c0-2 2-4 4-4s4 2 4 4-2 4-4 4-4-2-4-4Z"/><path d="m10 14 4-4m-5 7h.1m7-9h.1"/>' },
+    { color: "#C59F59", paths: '<path d="m12 3 2.2 5.2 5.6.4-4.3 3.6 1.4 5.4-4.9-2.9-4.9 2.9 1.4-5.4-4.3-3.6 5.6-.4L12 3Z"/><circle cx="12" cy="11" r="2"/>' },
+    { color: "#7E9E89", paths: '<path d="M6 4c0 2 12 2 12 5s-12 3-12 6 12 3 12 5M6 4v16m12-16v16"/><path d="M9 8h6m-6 8h6"/>' },
+    { color: "#C59F59", paths: '<path d="M6 20V9l6-5 6 5v11H6Z"/><path d="M4 9h16M9 20v-6h6v6m-7-8h.1m7 0h.1M9 5l3 3 3-3"/>' },
+    { color: "#7E9E89", paths: '<path d="M12 3v3m-3-3h6m-9 5h12l-1 13H7L6 8Z"/><path d="M8 13c2-2 6-2 8 0m-7 3c2-1 4-1 6 0"/><circle cx="10" cy="11" r=".6"/><circle cx="14" cy="11" r=".6"/>' },
+    { color: "#C59F59", paths: '<path d="M12 2v3m0 0 4 3 3-1m-7-2L8 8 5 7m7 1v5m0 0 5 2 2 3m-7-5-5 2-2 3m7-5v7m-5 0h10"/>' },
+    { color: "#7E9E89", paths: '<path d="M12 3c-5 0-8 3-8 8 0 6 8 10 8 10s8-4 8-10c0-5-3-8-8-8Z"/><path d="m8 11 2 2 4-4m-6 7h8"/>' },
+    { color: "#C59F59", paths: '<path d="M4 11h16v10H4z"/><path d="M3 11c0-3 3-5 9-5s9 2 9 5m-9-5V3m-4 6h.1m8 0h.1m-6 4h.1m4 0h.1"/>' },
+    { color: "#7E9E89", paths: '<path d="M4 20c0-5 3-8 8-8s8 3 8 8H4Z"/><path d="M7 12c0-3 2-6 5-9 3 3 5 6 5 9m-8 4h.1m6 0h.1"/>' },
+    { color: "#C59F59", paths: '<path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17"/><path d="m9 3 3 4 3-4M3 11l4 1-2 4m16-4-4 1 2 4m-9 4 2-4 3 4"/>' },
+    { color: "#7E9E89", paths: '<path d="M6 5h12v15H6z"/><path d="M6 9h12m-8-4v4m4-4v4"/><path d="M9 13h.1m3 0h.1m3 0h.1m-6 3h.1m3 0h.1m3 0h.1"/>' },
+    { color: "#C59F59", paths: '<path d="M7 21V9a5 5 0 1 1 10 0v12m-10-4h10M7 13h10"/><path d="M9 9h.1m5 0h.1m-3 8v4"/>' },
+    { color: "#7E9E89", paths: '<path d="M12 3 4 8v8l8 5 8-5V8l-8-5Z"/><path d="m4 8 8 5 8-5m-8 5v8m-4-15 8 5"/><circle cx="12" cy="9" r="1"/>' },
+    { color: "#C59F59", paths: '<path d="M5 7h14l-1 14H6L5 7Zm-1 0 2-4h12l2 4"/><path d="M9 11c2-2 4-2 6 0m-6 4c2-2 4-2 6 0"/>' },
+    { color: "#7E9E89", paths: '<path d="M3 12c3-4 6-4 9 0s6 4 9 0m-18 5c3-4 6-4 9 0s6 4 9 0"/><circle cx="6" cy="7" r="2"/><circle cx="18" cy="7" r="2"/>' },
+    { color: "#C59F59", paths: '<path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M8 3.5 12 7l4-3.5M8 20.5 12 17l4 3.5"/><circle cx="12" cy="12" r="2"/>' },
+    { color: "#7E9E89", paths: '<path d="M3 19 12 4l9 15H3Z"/><path d="M7 15h10m-7-4h4m-2-7v3"/><circle cx="12" cy="17" r="1"/>' },
   ];
 
   const resetOrnamentParallax = () => {
@@ -133,14 +167,10 @@
     catalogOrnaments.replaceChildren();
     const height = catalogOrnaments.clientHeight;
     const width = catalogOrnaments.clientWidth;
-    const placements = [
-      [3, 0.025], [92, 0.055], [25, 0.085], [73, 0.115], [98, 0.145], [8, 0.175],
-      [52, 0.205], [88, 0.235], [14, 0.265], [95, 0.295], [67, 0.325], [4, 0.355],
-      [31, 0.385], [82, 0.415], [97, 0.445], [19, 0.475], [57, 0.505], [5, 0.535],
-      [87, 0.565], [38, 0.595], [96, 0.625], [12, 0.655], [72, 0.685], [2, 0.715],
-      [48, 0.745], [91, 0.775], [21, 0.805], [99, 0.835], [64, 0.865], [7, 0.895],
-      [84, 0.925], [33, 0.97],
-    ];
+    const placements = Array.from({ length: 64 }, (_, index) => [
+      2 + ((index * 37) % 96),
+      (index + 0.5) / 64,
+    ]);
     ornaments = placements.map(([left, verticalPosition], index) => {
       const wrapper = document.createElement("span");
       const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
