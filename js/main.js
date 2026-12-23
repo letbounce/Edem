@@ -41,6 +41,7 @@
   let ornamentFrame = 0;
   let cursorPosition = null;
   let ornaments = [];
+  let catalogOrnamentObserver = null;
   const canHover = window.matchMedia("(hover: hover)");
   const motifs = [
     '<path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M8 3.5 12 7l4-3.5M8 20.5 12 17l4 3.5M3.3 12l4-1M20.7 12l-4-1"/>',
@@ -164,13 +165,16 @@
   };
 
   const makeCatalogOrnaments = () => {
+    catalogOrnamentObserver?.disconnect();
     catalogOrnaments.replaceChildren();
     const height = catalogOrnaments.clientHeight;
     const width = catalogOrnaments.clientWidth;
-    const placements = Array.from({ length: 64 }, (_, index) => [
-      2 + ((index * 37) % 96),
-      (index + 0.5) / 64,
-    ]);
+    const count = Math.max(19, Math.ceil((height / window.innerHeight) * 19));
+    const placements = Array.from({ length: count }, (_, index) => {
+      const verticalPosition = (index + 0.5) / count;
+      const left = 2 + ((index * 37 + Math.floor(index / 96) * 19) % 96);
+      return [left, verticalPosition];
+    });
     ornaments = placements.map(([left, verticalPosition], index) => {
       const wrapper = document.createElement("span");
       const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -201,6 +205,17 @@
       catalogOrnaments.append(wrapper);
       return { element: wrapper, baseX, baseY, x: 0, y: 0, rotation: 0 };
     });
+
+    if ("IntersectionObserver" in window) {
+      catalogOrnamentObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle("is-in-view", entry.isIntersecting);
+        });
+      }, { rootMargin: "160px 0px", threshold: 0 });
+      ornaments.forEach(({ element }) => {
+        catalogOrnamentObserver.observe(element.firstElementChild);
+      });
+    }
   };
 
   const updateOrnamentParallax = () => {

@@ -446,7 +446,7 @@ main,
   visibility: visible;
 }
 
-.festive-mode .bg-ornament-svg {
+.festive-mode .bg-ornament-svg.is-in-view {
   animation: ornament-float var(--ornament-duration) ease-in-out var(--ornament-delay) infinite;
 }
 
@@ -1093,7 +1093,8 @@ main,
   }
 
   .festive-mode .festive-decor__item,
-  .festive-mode .bg-ornament-svg {
+  .festive-mode .bg-ornament-svg,
+  .festive-mode .bg-ornament-svg.is-in-view {
     animation: none;
     opacity: 0.1;
   }
