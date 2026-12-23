@@ -3,6 +3,7 @@
   let cards = [];
   const toggle = document.getElementById("festive-toggle");
   const decor = document.getElementById("festive-decor");
+  const catalogOrnaments = document.getElementById("catalog-ornaments");
   const canvas = document.getElementById("snow-canvas");
   const sparkLayer = document.getElementById("spark-layer");
   const lightbox = document.getElementById("product-lightbox");
@@ -15,7 +16,7 @@
   const nextButton = lightbox.querySelector(".lightbox__nav--next");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  if (!grid || !toggle || !decor || !canvas || !sparkLayer || !lightbox) {
+  if (!grid || !toggle || !decor || !catalogOrnaments || !canvas || !sparkLayer || !lightbox) {
     console.error("The catalog or a required page control is missing.");
     return;
   }
@@ -34,6 +35,10 @@
   let lightboxIsOpen = false;
   let snowflakes = [];
   let context = canvas.getContext("2d");
+  let ornamentFrame = 0;
+  let cursorPosition = null;
+  let ornaments = [];
+  const canHover = window.matchMedia("(hover: hover)");
   const motifs = [
     '<path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M8 3.5 12 7l4-3.5M8 20.5 12 17l4 3.5M3.3 12l4-1M20.7 12l-4-1"/>',
     '<path d="m12 2 2.7 6.1 6.6.6-5 4.4 1.5 6.5-5.8-3.4-5.8 3.4 1.5-6.5-5-4.4 6.6-.6L12 2Z"/>',
@@ -41,6 +46,38 @@
     '<path d="M12 22V8a5 5 0 1 1 5 5h-2"/>',
     '<path d="M12 7v14m-4-14h8l-1-4H9l-1 4Z"/><circle cx="12" cy="14" r="5"/>',
   ];
+  const catalogMotifs = [
+    { color: "#D9B772", paths: '<path d="M12 22c1-5 3-9 8-14M12 18c-2-2-4-3-7-3m10-2c-2-2-3-4-3-7m1 12c2-1 4-1 6 0M9 10C7 8 6 6 6 4"/>' },
+    { color: "#73A380", paths: '<path d="M12 22c0-7 2-13 8-19M12 17 7 11m7 1 5-5m-8 9-6-2m10-5 4 1"/>' },
+    { color: "#D9B772", paths: '<path d="M12 3 8 6l4 3 4-3-4-3Zm0 6-4 3 4 3 4-3-4-3Zm0 6-4 3 4 3 4-3-4-3Z"/><path d="M12 1v2m0 18v2"/>' },
+    { color: "#73A380", paths: '<path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M8 3.5 12 7l4-3.5M8 20.5 12 17l4 3.5"/>' },
+    { color: "#D9B772", paths: '<path d="M12 2v4m-3-4h6m-3 4v3"/><circle cx="12" cy="15" r="6"/><path d="m8 11 8 8"/>' },
+    { color: "#73A380", paths: '<path d="m12 2 2.4 6.1 6.6.5-5 4.3 1.6 6.4-5.6-3.4-5.6 3.4 1.6-6.4-5-4.3 6.6-.5L12 2Z"/>' },
+    { color: "#D9B772", paths: '<path d="M12 3c-3 3-6 7-6 11a6 6 0 0 0 12 0c0-4-3-8-6-11Z"/><path d="M9 15c1 2 3 3 5 2"/>' },
+    { color: "#73A380", paths: '<path d="M8 3c0 3 8 3 8 6s-8 3-8 6 8 3 8 6M8 3v18m8-18v18"/><path d="M6 3h12M6 21h12"/>' },
+    { color: "#D9B772", paths: '<circle cx="12" cy="15" r="6"/><path d="M10 9V5h4v4m-2-4V2m-3 13 2 2 4-4"/>' },
+    { color: "#73A380", paths: '<circle cx="12" cy="12" r="8"/><path d="M12 4V1m-2 0h4m-2 11 3-3m-3 3 2 3m-5-5-2-2"/>' },
+    { color: "#D9B772", paths: '<path d="M12 22V3m0 3L6 10m6-2 6 3m-6 2-7 4m7-1 7 4M12 6 9 3m3 1 3-3"/>' },
+    { color: "#73A380", paths: '<path d="M12 3c-3 3-6 7-6 11a6 6 0 0 0 12 0c0-4-3-8-6-11Z"/><path d="m9 10 3 2 3-2m-7 5 4 2 4-2"/>' },
+    { color: "#D9B772", paths: '<circle cx="12" cy="6" r="3"/><path d="M9 9 7 12l3 2-2 3 4 2 4-2-2-3 3-2-2-3m-5 5v5m-4-5-3 2m11-2 3 2"/><circle cx="11" cy="6" r=".3"/><circle cx="13" cy="6" r=".3"/>' },
+    { color: "#73A380", paths: '<path d="M4 12h16M8 8l8 8m0-8-8 8"/><path d="M4 12c-2-2-2-4 0-5l3 5-3 5c-2-1-2-3 0-5Zm16 0c2-2 2-4 0-5l-3 5 3 5c2-1 2-3 0-5Z"/>' },
+    { color: "#D9B772", paths: '<path d="M6 10h12l-1 10H7L6 10Zm2 0a4 4 0 0 1 8 0M9 14h.1m3 2h.1m3-2h.1"/>' },
+    { color: "#73A380", paths: '<path d="M12 3c-2 3-6 5-6 10a6 6 0 0 0 12 0c0-5-4-7-6-10Z"/><path d="M9 13c1 1 2 1 3 0s2-1 3 0m-6 3c1 1 2 1 3 0s2-1 3 0"/>' },
+    { color: "#D9B772", paths: '<path d="M4 20 18 6m-2-2 4 4M2 22l4-1-3-3-1 4Z"/><path d="m7 17 2 2m2-6 2 2m2-6 2 2"/>' },
+    { color: "#73A380", paths: '<path d="M12 3 9 7l3 3-4 3 4 3-3 4m3-17 3 4-3 3 4 3-4 3 3 4"/><path d="M6 21h12"/>' },
+  ];
+
+  const resetOrnamentParallax = () => {
+    cursorPosition = null;
+    if (ornamentFrame) window.cancelAnimationFrame(ornamentFrame);
+    ornamentFrame = 0;
+    ornaments.forEach((ornament) => {
+      ornament.x = 0;
+      ornament.y = 0;
+      ornament.rotation = 0;
+      ornament.element.style.transform = "";
+    });
+  };
 
   const setAtmosphere = (enabled, persist = false) => {
     atmosphereEnabled = enabled;
@@ -57,6 +94,7 @@
       startSnow();
     } else {
       stopSnow();
+      resetOrnamentParallax();
     }
   };
 
@@ -85,6 +123,96 @@
       svg.innerHTML = motifs[index % motifs.length];
       item.append(svg);
       decor.append(item);
+    }
+  };
+
+  const makeCatalogOrnaments = () => {
+    catalogOrnaments.replaceChildren();
+    const height = catalogOrnaments.clientHeight;
+    const width = catalogOrnaments.clientWidth;
+    const count = 18;
+    const placements = [
+      [4, 0.06], [92, 0.11], [17, 0.16], [78, 0.21], [97, 0.27], [7, 0.32],
+      [68, 0.38], [88, 0.43], [2, 0.49], [24, 0.55], [94, 0.6], [73, 0.66],
+      [5, 0.72], [85, 0.77], [28, 0.83], [97, 0.89], [10, 0.94], [62, 0.98],
+    ];
+    ornaments = placements.map(([left, verticalPosition], index) => {
+      const wrapper = document.createElement("span");
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      const motif = catalogMotifs[index % catalogMotifs.length];
+      const size = 36 + ((index * 13) % 49);
+      const baseX = (width * left) / 100;
+      const baseY = height * verticalPosition;
+      const rotation = ((index * 37) % 55) - 27;
+
+      wrapper.className = "bg-ornament-wrap";
+      wrapper.setAttribute("aria-hidden", "true");
+      wrapper.style.left = `${left}%`;
+      wrapper.style.top = `${verticalPosition * 100}%`;
+      wrapper.style.setProperty("--ornament-size", `${size}px`);
+      wrapper.style.setProperty("--ornament-opacity", `${0.08 + (index % 4) * 0.02}`);
+      wrapper.style.setProperty("--ornament-delay", `${-((index * 7) % 23)}s`);
+      wrapper.style.setProperty("--ornament-duration", `${14 + ((index * 5) % 11)}s`);
+      wrapper.style.setProperty("--ornament-rotation", `${rotation}deg`);
+      svg.classList.add("bg-ornament-svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", motif.color);
+      svg.setAttribute("stroke-width", "1.2");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+      svg.innerHTML = motif.paths;
+      wrapper.append(svg);
+      catalogOrnaments.append(wrapper);
+      return { element: wrapper, baseX, baseY, x: 0, y: 0, rotation: 0 };
+    });
+  };
+
+  const updateOrnamentParallax = () => {
+    ornamentFrame = 0;
+    if (!cursorPosition || !atmosphereEnabled || reducedMotion.matches || !canHover.matches) {
+      return;
+    }
+
+    const bounds = catalogOrnaments.getBoundingClientRect();
+    let hasMovement = false;
+    ornaments.forEach((ornament) => {
+      const centerX = bounds.left + ornament.baseX;
+      const centerY = bounds.top + ornament.baseY;
+      const distanceX = centerX - cursorPosition.x;
+      const distanceY = centerY - cursorPosition.y;
+      const distance = Math.hypot(distanceX, distanceY);
+      const influence = Math.max(0, 1 - distance / 240);
+      const displacement = 28 * influence;
+      const targetX = distance === 0 ? 0 : (distanceX / distance) * displacement;
+      const targetY = distance === 0 ? 0 : (distanceY / distance) * displacement;
+      const targetRotation = Math.sign(distanceX) * 4 * influence;
+
+      ornament.x += (targetX - ornament.x) * 0.07;
+      ornament.y += (targetY - ornament.y) * 0.07;
+      ornament.rotation += (targetRotation - ornament.rotation) * 0.07;
+      ornament.element.style.transform = `translate3d(${ornament.x}px, ${ornament.y}px, 0) rotate(${ornament.rotation}deg)`;
+      if (Math.abs(ornament.x - targetX) > 0.15
+        || Math.abs(ornament.y - targetY) > 0.15
+        || Math.abs(ornament.rotation - targetRotation) > 0.08) {
+        hasMovement = true;
+      }
+    });
+
+    if (hasMovement) {
+      ornamentFrame = window.requestAnimationFrame(updateOrnamentParallax);
+    } else {
+      cursorPosition = null;
+    }
+  };
+
+  const handleCatalogPointerMove = (event) => {
+    if (!atmosphereEnabled || reducedMotion.matches || !canHover.matches) {
+      return;
+    }
+    cursorPosition = { x: event.clientX, y: event.clientY };
+    if (!ornamentFrame) {
+      ornamentFrame = window.requestAnimationFrame(updateOrnamentParallax);
     }
   };
 
@@ -369,7 +497,9 @@
     window.addEventListener("resize", () => {
       resizeSnow();
       makeDecorations();
+      makeCatalogOrnaments();
     }, { passive: true });
+    window.addEventListener("pointermove", handleCatalogPointerMove, { passive: true });
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
         stopSnow();
@@ -378,8 +508,12 @@
       }
     });
     reducedMotion.addEventListener?.("change", () => {
-      if (reducedMotion.matches) stopSnow();
-      else startSnow();
+      if (reducedMotion.matches) {
+        stopSnow();
+        resetOrnamentParallax();
+      } else {
+        startSnow();
+      }
     });
 
     if ("IntersectionObserver" in window && !reducedMotion.matches) {
@@ -414,6 +548,7 @@
     }
     initializeCards();
     makeDecorations();
+    makeCatalogOrnaments();
   };
 
   initializeCatalog();

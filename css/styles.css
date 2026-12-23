@@ -3,6 +3,12 @@
   --color-forest-deep: #0b2217;
   --color-gold: #d4af37;
   --color-gold-soft: #e6c96e;
+  --color-moss-gold: #d9b772;
+  --color-moss: #163622;
+  --color-moss-light: #224931;
+  --color-moss-deep: #132b1c;
+  --color-sage: #c8d3c5;
+  --color-cream: #f7f3e8;
   --color-page: #faf7f2;
   --color-white: #ffffff;
   --color-cranberry: #7a1c24;
@@ -34,7 +40,8 @@ body {
   min-width: 320px;
   margin: 0;
   color: var(--color-ink);
-  background: var(--color-page);
+  background:
+    linear-gradient(145deg, var(--color-moss) 0%, var(--color-moss-light) 48%, var(--color-moss-deep) 100%);
   font-family: var(--font-body);
   line-height: 1.6;
 }
@@ -79,7 +86,7 @@ a:focus-visible,
 
 .festive-decor {
   position: absolute;
-  z-index: 0;
+  z-index: 1;
   inset: 0 0 auto;
   overflow: hidden;
   width: 100%;
@@ -108,7 +115,7 @@ a:focus-visible,
 
 .snow-canvas {
   position: fixed;
-  z-index: 2;
+  z-index: 3;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -117,7 +124,7 @@ a:focus-visible,
 
 .spark-layer {
   position: fixed;
-  z-index: 80;
+  z-index: 3;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
@@ -136,7 +143,7 @@ a:focus-visible,
 main,
 .site-footer {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 .site-header {
@@ -379,15 +386,69 @@ main,
 }
 
 .catalog {
-  width: min(100%, 1360px);
-  margin: 0 auto;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  margin: 0;
   padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 3vw, 2rem);
+  overflow: hidden;
+  background: linear-gradient(135deg, #163622 0%, #224931 48%, #132b1c 100%);
+}
+
+.catalog::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(247, 243, 232, 0.56) 0.7px, transparent 0.9px),
+    radial-gradient(circle, rgba(217, 183, 114, 0.35) 0.6px, transparent 0.9px);
+  background-position: 0 0, 3px 4px;
+  background-size: 7px 7px, 11px 11px;
+  content: "";
+  opacity: 0.06;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.catalog-ornaments {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  opacity: 1;
+  pointer-events: none;
+  transition: opacity 450ms ease, visibility 0s linear 450ms;
+}
+
+.bg-ornament-wrap {
+  position: absolute;
+  display: grid;
+  width: var(--ornament-size);
+  height: var(--ornament-size);
+  place-items: center;
+  translate: -50% -50%;
+  opacity: var(--ornament-opacity);
+  will-change: transform;
+}
+
+.bg-ornament-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: ornament-float var(--ornament-duration) ease-in-out var(--ornament-delay) infinite;
+  transform-origin: center;
+}
+
+.catalog h2,
+.catalog-grid {
+  position: relative;
+  z-index: 2;
 }
 
 .catalog h2,
 .contacts h2 {
   margin: 0 0 2rem;
-  color: var(--color-forest);
+  color: var(--color-moss-gold);
   font-family: var(--font-heading);
   font-size: clamp(2.6rem, 5vw, 3.7rem);
   font-weight: 600;
@@ -400,14 +461,16 @@ main,
   width: 64px;
   height: 2px;
   margin: 0.85rem auto 0;
-  background: var(--color-gold);
+  background: var(--color-moss-gold);
   content: "";
 }
 
 .catalog-grid {
   display: grid;
+  width: min(100%, 1360px);
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(1rem, 2vw, 1.5rem);
+  margin: 0 auto;
 }
 
 .product-card {
@@ -416,10 +479,12 @@ main,
   min-width: 0;
   flex-direction: column;
   overflow: hidden;
-  background: var(--color-white);
-  border: 1px solid rgba(18, 53, 36, 0.08);
+  background: rgba(17, 41, 26, 0.82);
+  border: 1px solid rgba(217, 183, 114, 0.25);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   cursor: pointer;
   transition: opacity 500ms ease, transform 350ms ease, box-shadow 350ms ease, border-color 350ms ease;
 }
@@ -451,7 +516,7 @@ main,
 
 .product-card h3 {
   margin: 0 0 0.55rem;
-  color: var(--color-forest);
+  color: var(--color-cream);
   font-family: var(--font-heading);
   font-size: clamp(1.45rem, 2vw, 1.8rem);
   font-weight: 700;
@@ -460,15 +525,15 @@ main,
 
 .product-card p {
   margin: 0 0 0.55rem;
-  color: var(--color-muted);
+  color: var(--color-sage);
   font-size: 0.9rem;
 }
 
 .product-card .product-card__price {
   margin: auto 0 0;
   padding: 0.48rem 0.8rem;
-  color: var(--color-gold-soft);
-  background: var(--color-forest);
+  color: var(--color-moss-deep);
+  background: var(--color-moss-gold);
   border-radius: 999px;
   font-size: 0.82rem;
   font-weight: 700;
@@ -500,8 +565,8 @@ main,
 .product-card.is-visible:hover,
 .product-card:focus-visible {
   z-index: 1;
-  border-color: rgba(212, 175, 55, 0.65);
-  box-shadow: var(--shadow-hover);
+  border-color: rgba(217, 183, 114, 0.65);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(217, 183, 114, 0.2);
   transform: translateY(-6px);
 }
 
@@ -519,24 +584,26 @@ main,
 .contacts {
   padding: clamp(3rem, 6vw, 5rem) 1rem;
   background:
-    radial-gradient(ellipse at 50% 100%, rgba(212, 175, 55, 0.12), transparent 50%),
-    var(--color-forest-deep);
+    radial-gradient(ellipse at 50% 100%, rgba(217, 183, 114, 0.1), transparent 50%),
+    linear-gradient(145deg, #163622 0%, #132b1c 100%);
 }
 
 .contacts__card {
   width: min(100%, 760px);
   margin: 0 auto;
   padding: clamp(1.75rem, 5vw, 3.5rem);
-  background: var(--color-page);
-  border: 1px solid rgba(212, 175, 55, 0.72);
+  background: rgba(17, 41, 26, 0.82);
+  border: 1px solid rgba(217, 183, 114, 0.45);
   border-radius: var(--radius-card);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   text-align: center;
 }
 
 .section-kicker {
   margin: 0 0 0.5rem;
-  color: var(--color-cranberry);
+  color: var(--color-moss-gold);
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -559,14 +626,14 @@ main,
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
-  color: var(--color-forest);
+  color: var(--color-cream);
   font-size: clamp(0.95rem, 2.4vw, 1.08rem);
   font-weight: 600;
   transition: color 180ms ease;
 }
 
 .contact-link:hover {
-  color: var(--color-cranberry);
+  color: var(--color-moss-gold);
 }
 
 .contact-link svg {
@@ -623,7 +690,8 @@ main,
 .site-footer {
   padding: 1.25rem 1rem;
   color: rgba(255, 255, 255, 0.78);
-  background: var(--color-forest-deep);
+  background: linear-gradient(145deg, #163622 0%, #0b2217 100%);
+  border-top: 1px solid rgba(217, 183, 114, 0.25);
   font-size: 0.82rem;
   text-align: center;
 }
@@ -809,9 +877,31 @@ main,
 }
 
 .festive-off #festive-decor,
+.festive-off #catalog-ornaments,
 .festive-off #snow-canvas,
 .festive-off #spark-layer {
-  display: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.festive-off #catalog-ornaments {
+  transition-delay: 0s, 450ms;
+}
+
+.festive-decor,
+.snow-canvas,
+.spark-layer {
+  transition: opacity 450ms ease, visibility 0s linear 450ms;
+}
+
+@keyframes ornament-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--ornament-rotation));
+  }
+  50% {
+    transform: translateY(-10px) rotate(calc(var(--ornament-rotation) + 6deg));
+  }
 }
 
 @keyframes decor-drift {
