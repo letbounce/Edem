@@ -3,17 +3,17 @@
   --color-forest-deep: #0b2217;
   --color-gold: #d4af37;
   --color-gold-soft: #e6c96e;
-  --color-moss-gold: #d9b772;
+  --color-moss-gold: #c59f59;
   --color-moss: #163622;
   --color-moss-light: #224931;
   --color-moss-deep: #132b1c;
-  --color-sage: #c8d3c5;
+  --color-sage: #526358;
   --color-cream: #f7f3e8;
   --color-page: #faf7f2;
   --color-white: #ffffff;
   --color-cranberry: #7a1c24;
   --color-ink: #1c2521;
-  --color-muted: #64716a;
+  --color-muted: #526358;
   --color-gold-dark: #80620e;
   --font-heading: "Cormorant Garamond", Georgia, serif;
   --font-body: "Inter", Arial, sans-serif;
@@ -40,8 +40,7 @@ body {
   min-width: 320px;
   margin: 0;
   color: var(--color-ink);
-  background:
-    linear-gradient(145deg, var(--color-moss) 0%, var(--color-moss-light) 48%, var(--color-moss-deep) 100%);
+  background: linear-gradient(180deg, #faf7f2 0%, #f3ede2 100%);
   font-family: var(--font-body);
   line-height: 1.6;
 }
@@ -100,6 +99,9 @@ a:focus-visible,
   height: var(--item-size);
   color: var(--item-color);
   opacity: 0;
+}
+
+.festive-mode .festive-decor__item {
   animation: decor-drift var(--item-duration) ease-in-out var(--item-delay) infinite;
 }
 
@@ -132,10 +134,11 @@ a:focus-visible,
 
 .spark-particle {
   position: absolute;
-  color: var(--color-gold-soft);
+  color: var(--spark-color, #c59f59);
   font-size: var(--spark-size, 1rem);
   line-height: 1;
-  text-shadow: 0 0 10px rgba(230, 201, 110, 0.8);
+  -webkit-text-stroke: 0.45px #163622;
+  text-shadow: 0 0 8px rgba(197, 159, 89, 0.55);
   animation: spark-pop 720ms ease-out forwards;
 }
 
@@ -392,7 +395,7 @@ main,
   margin: 0;
   padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 3vw, 2rem);
   overflow: hidden;
-  background: linear-gradient(135deg, #163622 0%, #224931 48%, #132b1c 100%);
+  background: linear-gradient(180deg, #faf7f2 0%, #f3ede2 100%);
 }
 
 .catalog::before {
@@ -400,12 +403,12 @@ main,
   z-index: 0;
   inset: 0;
   background-image:
-    radial-gradient(circle, rgba(247, 243, 232, 0.56) 0.7px, transparent 0.9px),
-    radial-gradient(circle, rgba(217, 183, 114, 0.35) 0.6px, transparent 0.9px);
+    radial-gradient(circle, rgba(22, 54, 34, 0.42) 0.7px, transparent 0.9px),
+    radial-gradient(circle, rgba(197, 159, 89, 0.34) 0.6px, transparent 0.9px);
   background-position: 0 0, 3px 4px;
   background-size: 7px 7px, 11px 11px;
   content: "";
-  opacity: 0.06;
+  opacity: 0.03;
   mix-blend-mode: soft-light;
   pointer-events: none;
 }
@@ -415,9 +418,9 @@ main,
   z-index: 1;
   inset: 0;
   overflow: hidden;
-  opacity: 1;
+  opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 450ms ease, visibility 0s linear 450ms;
 }
 
 .bg-ornament-wrap {
@@ -427,7 +430,7 @@ main,
   height: var(--ornament-size);
   place-items: center;
   translate: -50% -50%;
-  opacity: var(--ornament-opacity);
+  opacity: 1;
   will-change: transform;
 }
 
@@ -435,8 +438,17 @@ main,
   width: 100%;
   height: 100%;
   overflow: visible;
-  animation: ornament-float var(--ornament-duration) ease-in-out var(--ornament-delay) infinite;
+  opacity: 0.02;
   transform-origin: center;
+}
+
+.festive-mode .catalog-ornaments {
+  opacity: 1;
+  visibility: visible;
+}
+
+.festive-mode .bg-ornament-svg {
+  animation: ornament-float var(--ornament-duration) ease-in-out var(--ornament-delay) infinite;
 }
 
 .catalog h2,
@@ -448,7 +460,7 @@ main,
 .catalog h2,
 .contacts h2 {
   margin: 0 0 2rem;
-  color: var(--color-moss-gold);
+  color: var(--color-moss);
   font-family: var(--font-heading);
   font-size: clamp(2.6rem, 5vw, 3.7rem);
   font-weight: 600;
@@ -479,12 +491,10 @@ main,
   min-width: 0;
   flex-direction: column;
   overflow: hidden;
-  background: rgba(17, 41, 26, 0.82);
-  border: 1px solid rgba(217, 183, 114, 0.25);
+  background: var(--color-white);
+  border: 1px solid rgba(197, 159, 89, 0.28);
   border-radius: var(--radius-card);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 24px rgba(22, 54, 34, 0.06);
   cursor: pointer;
   transition: opacity 500ms ease, transform 350ms ease, box-shadow 350ms ease, border-color 350ms ease;
 }
@@ -516,7 +526,7 @@ main,
 
 .product-card h3 {
   margin: 0 0 0.55rem;
-  color: var(--color-cream);
+  color: var(--color-moss);
   font-family: var(--font-heading);
   font-size: clamp(1.45rem, 2vw, 1.8rem);
   font-weight: 700;
@@ -525,7 +535,7 @@ main,
 
 .product-card p {
   margin: 0 0 0.55rem;
-  color: var(--color-sage);
+  color: #526358;
   font-size: 0.9rem;
 }
 
@@ -565,8 +575,8 @@ main,
 .product-card.is-visible:hover,
 .product-card:focus-visible {
   z-index: 1;
-  border-color: rgba(217, 183, 114, 0.65);
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(217, 183, 114, 0.2);
+  border-color: rgba(197, 159, 89, 0.7);
+  box-shadow: 0 16px 36px rgba(22, 54, 34, 0.14), 0 0 0 1px rgba(197, 159, 89, 0.2);
   transform: translateY(-6px);
 }
 
@@ -583,21 +593,17 @@ main,
 
 .contacts {
   padding: clamp(3rem, 6vw, 5rem) 1rem;
-  background:
-    radial-gradient(ellipse at 50% 100%, rgba(217, 183, 114, 0.1), transparent 50%),
-    linear-gradient(145deg, #163622 0%, #132b1c 100%);
+  background: linear-gradient(180deg, #faf7f2 0%, #f3ede2 100%);
 }
 
 .contacts__card {
   width: min(100%, 760px);
   margin: 0 auto;
   padding: clamp(1.75rem, 5vw, 3.5rem);
-  background: rgba(17, 41, 26, 0.82);
-  border: 1px solid rgba(217, 183, 114, 0.45);
+  background: var(--color-white);
+  border: 1px solid rgba(197, 159, 89, 0.28);
   border-radius: var(--radius-card);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
   text-align: center;
 }
 
@@ -626,7 +632,7 @@ main,
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
-  color: var(--color-cream);
+  color: var(--color-moss);
   font-size: clamp(0.95rem, 2.4vw, 1.08rem);
   font-weight: 600;
   transition: color 180ms ease;
@@ -689,9 +695,9 @@ main,
 
 .site-footer {
   padding: 1.25rem 1rem;
-  color: rgba(255, 255, 255, 0.78);
-  background: linear-gradient(145deg, #163622 0%, #0b2217 100%);
-  border-top: 1px solid rgba(217, 183, 114, 0.25);
+  color: var(--color-muted);
+  background: linear-gradient(180deg, #f3ede2 0%, #faf7f2 100%);
+  border-top: 1px solid rgba(197, 159, 89, 0.28);
   font-size: 0.82rem;
   text-align: center;
 }
@@ -876,31 +882,38 @@ main,
   right: 0.8rem;
 }
 
-.festive-off #festive-decor,
-.festive-off #catalog-ornaments,
-.festive-off #snow-canvas,
-.festive-off #spark-layer {
+#festive-decor,
+#catalog-ornaments,
+#snow-canvas,
+#spark-layer {
   opacity: 0;
   visibility: hidden;
+  transition: opacity 400ms ease, visibility 0s linear 400ms;
 }
 
-.festive-off #catalog-ornaments {
-  transition-delay: 0s, 450ms;
-}
-
-.festive-decor,
-.snow-canvas,
-.spark-layer {
-  transition: opacity 450ms ease, visibility 0s linear 450ms;
+.festive-mode #festive-decor,
+.festive-mode #catalog-ornaments,
+.festive-mode #snow-canvas,
+.festive-mode #spark-layer {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s, 0s;
 }
 
 @keyframes ornament-float {
   0%,
   100% {
+    opacity: 0.02;
     transform: translateY(0) rotate(var(--ornament-rotation));
   }
+  25%,
+  75% {
+    opacity: var(--ornament-opacity);
+    transform: translateY(-6px) rotate(calc(var(--ornament-rotation) + 4deg));
+  }
   50% {
-    transform: translateY(-10px) rotate(calc(var(--ornament-rotation) + 6deg));
+    opacity: var(--ornament-opacity);
+    transform: translateY(-12px) rotate(calc(var(--ornament-rotation) + 7deg));
   }
 }
 
@@ -1078,6 +1091,12 @@ main,
   .festive-decor__item {
     opacity: 0.06;
     animation: none;
+  }
+
+  .festive-mode .festive-decor__item,
+  .festive-mode .bg-ornament-svg {
+    animation: none;
+    opacity: 0.1;
   }
 
   .product-card:hover,
